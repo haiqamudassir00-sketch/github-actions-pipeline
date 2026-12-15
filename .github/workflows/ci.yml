@@ -1,0 +1,48 @@
+
+name: My First CI Pipeline
+
+# 1. Events
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+# 2. Permissions
+permissions:
+  contents: read
+
+# 3. Jobs
+jobs:
+  test-project:
+
+    # 4. Runner
+    runs-on: ubuntu-latest
+
+    # 5. Steps
+    steps:
+
+      # Step 1: Get repository code
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      # Step 2: Check project files
+      - name: Check Project Files
+        run: |
+          ls -la
+          test -s index.html
+          test -s README.md
+
+      # Step 3: Validate HTML
+      - name: Validate HTML
+        run: |
+          grep -qi "<html" index.html
+          grep -qi "</html>" index.html
+          echo "HTML validation successful!"
+
+      # Step 4: Success message
+      - name: Finish
+        run: echo "CI Pipeline completed successfully!"
